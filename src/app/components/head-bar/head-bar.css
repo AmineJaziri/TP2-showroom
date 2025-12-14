@@ -1,60 +1,374 @@
+/* ================= Header ================= */
 .header {
   position: relative;
-  padding: 60px 20px;
+  padding: 90px 20px;
   text-align: center;
-  background: linear-gradient(135deg, #057a35, #0ca84e);
+  background: linear-gradient(135deg, #1e3c72, #7b2ff7);
   color: #ffffff;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  box-shadow: 0 12px 35px rgba(30, 60, 114, 0.45);
+  font-family: 'Inter', sans-serif;
 }
 
+/* Overlay lumineux animé */
+.header-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(255,255,255,0.12), transparent 60%),
+    radial-gradient(circle at 75% 20%, rgba(255,255,255,0.08), transparent 55%);
+  animation: overlayMove 16s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* Bulles flottantes */
 .header::before,
 .header::after {
   content: "";
   position: absolute;
-  width: 220px;
-  height: 220px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  top: -60px;
-  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .header::before {
-  left: 20%;
+  width: 280px;
+  height: 280px;
+  top: -100px;
+  left: 8%;
+  animation: float 9s ease-in-out infinite alternate;
 }
 
 .header::after {
-  right: -5%;
+  width: 360px;
+  height: 360px;
+  top: -140px;
+  right: 6%;
+  animation: float 11s ease-in-out infinite alternate;
+  animation-delay: 2s;
 }
 
+/* Contenu header */
 .header-content {
   position: relative;
   z-index: 1;
-  animation: fade-down 0.8s ease-out;
+  animation: fadeDown 1s ease-out;
 }
 
 .header h1 {
   margin: 0;
-  font-size: 2.8rem;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-size: 3.4rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .header p {
-  margin-top: 12px;
-  font-size: 1.1rem;
-  opacity: 0.9;
+  margin-top: 18px;
+  font-size: 1.35rem;
+  color: #e6e4ff;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.2);
 }
 
-/* Animation */
-@keyframes fade-down {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
+/* ================= Section Recherche ================= */
+.search-section {
+  max-width: 1100px;
+  margin: 40px auto 60px;
+  padding: 0 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Carte recherche */
+.search-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 24px 28px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+  animation: fade-up 0.6s ease-out;
+}
+
+/* Label */
+.search-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c2c2c;
+}
+
+/* Groupe input + bouton */
+.search-input-group {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.search-input-group input {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+}
+
+.search-input-group input:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 12px rgba(108, 99, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Bouton recherche */
+.search-input-group button {
+  padding: 14px 28px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #6c63ff, #5a4de8);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-input-group button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(108, 99, 255, 0.4);
+}
+
+.search-input-group button:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 12px rgba(108, 99, 255, 0.3);
+}
+
+/* Hint */
+.search-hint {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* Info résultat */
+.result-info {
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+/* ================= Grille et cartes voitures ================= */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.car-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 22px 26px;
+  box-shadow: 0 14px 40px rgba(30, 60, 114, 0.12);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.car-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(255, 255, 255, 0));
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 65px rgba(30, 60, 114, 0.18);
+}
+
+.car-card:hover::before {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.car-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #6c63ff;
+}
+
+.car-card h3 {
+  margin: 8px 0 12px;
+  color: #1e1e2f;
+}
+
+.car-year {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.car-price {
+  margin-top: 14px;
+  font-weight: 800;
+  color: #6c63ff;
+}
+
+.no-cars {
+  margin-top: 30px;
+  text-align: center;
+  color: #aaa;
+  font-style: italic;
+}
+
+/* ================= Section voiture sélectionnée ================= */
+.selected-auto-container {
+  display: flex;
+  justify-content: center;
+  margin: 4rem 0 6rem;
+  padding: 0 1rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.selected-auto-card {
+  display: flex;
+  gap: 2rem;
+  max-width: 1000px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 18px 45px rgba(30, 60, 114, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+.selected-auto-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 70px rgba(123, 47, 247, 0.3);
+}
+
+.selected-auto-image-wrapper {
+  flex-shrink: 0;
+}
+
+.selected-auto-image {
+  width: 300px;
+  max-width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 12px 28px rgba(30, 60, 114, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.selected-auto-image:hover {
+  transform: scale(1.03);
+  box-shadow: 0 18px 35px rgba(30, 60, 114, 0.3);
+}
+
+.selected-auto-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.selected-auto-title {
+  margin: 0 0 1rem;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #1e3c72;
+  text-shadow: 0 4px 12px rgba(30, 60, 114, 0.2);
+}
+
+.selected-auto-meta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.auto-power,
+.auto-price {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #6c63ff, #5a4de8);
+  box-shadow: 0 6px 18px rgba(108, 99, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auto-power:hover,
+.auto-price:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(108, 99, 255, 0.45);
+}
+
+.selected-auto-description {
+  margin: 0;
+  line-height: 1.75;
+  font-size: 1rem;
+  color: #4b4b6b;
+  transition: color 0.3s ease;
+}
+
+.selected-auto-description:hover {
+  color: #2c2c72;
+}
+
+/* ================= Animations globales ================= */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  from { transform: translateX(0) translateY(0); }
+  to { transform: translateX(10px) translateY(30px); }
+}
+
+@keyframes overlayMove {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  .header { padding: 65px 15px; }
+  .header h1 { font-size: 2.1rem; }
+  .header p { font-size: 1rem; }
+
+  .selected-auto-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .selected-auto-image {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .selected-auto-meta,
+  .search-input-group {
+    justify-content: center;
+  }
+  
+  .cars-grid {
+    grid-template-columns: 1fr;
   }
 }

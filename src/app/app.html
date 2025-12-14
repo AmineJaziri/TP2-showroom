@@ -6,22 +6,27 @@
 ></app-search-bar>
 
 <!-- Bloc détail voiture sélectionnée -->
-<div *ngIf="selectedAuto as car" class="selected-auto">
+<div *ngIf="selectedAuto as car" class="selected-auto-container">
   <div class="selected-auto-card">
-    <img
-      class="selected-auto-image"
-      [src]="'/' + car.photo"
-      alt="{{ car.brand }} {{ car.model }}"
-    />
+    
+    <!-- Image de la voiture -->
+    <div class="selected-auto-image-wrapper">
+      <img
+        class="selected-auto-image"
+        [src]="'/' + car.photo"
+        alt="{{ car.brand }} {{ car.model }}"
+      />
+    </div>
 
-    <div class="selected-auto-content">
+    <!-- Détails de la voiture -->
+    <div class="selected-auto-details">
       <h2 class="selected-auto-title">
         {{ car.brand }} {{ car.model }}
       </h2>
 
       <div class="selected-auto-meta">
-        <span>{{ car.power }} CV</span>
-        <span>{{ car.price | currency: 'EUR' }}</span>
+        <span class="auto-power">{{ car.power }} CV</span>
+        <span class="auto-price">{{ car.price | currency:'EUR':'symbol':'1.0-0' }}</span>
       </div>
 
       <p class="selected-auto-description">
